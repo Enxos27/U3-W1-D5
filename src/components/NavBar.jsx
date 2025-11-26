@@ -3,8 +3,12 @@ import Nav from 'react-bootstrap/Nav'
 import Navbar from 'react-bootstrap/Navbar'
 import logo from '../../public/netflix_logo.png'
 import avatar from '../../public/avatar.png'
+import { Link, useLocation,useNavigate } from 'react-router-dom'
 
-const NavBar = (props) => {
+const NavBar = () => {
+  const location = useLocation()
+    const navigate = useNavigate()
+   
   return (
     <Navbar collapseOnSelect expand="lg" bg="dark" data-bs-theme="dark">
       <Container fluid={true}>
@@ -14,40 +18,56 @@ const NavBar = (props) => {
               height="auto"
               className="d-inline-block align-top"
               alt="Netflix logo"
+              onClick={() => navigate(`/`)}
             /></Navbar.Brand>
         <Navbar.Toggle aria-controls="responsive-navbar-nav" />
         <Navbar.Collapse id="responsive-navbar-nav">
           <Nav className="me-auto">
-            <Nav.Link
-              href="#home"
-              active={props.illuminaLink === 'Home' ? true : false}
+            <Link
+              to="/"
+              className={
+                location.pathname === '/' ? 'nav-link active' : 'nav-link'
+              }
+              // active={props.illuminaLink === 'Admin' ? true : false}
             >
               Home
-            </Nav.Link>
-            <Nav.Link
-              href="#Tv Show"
-              active={props.illuminaLink === 'Tv Show' ? true : false}
+            </Link>
+            <Link
+              to="/tv-show/Harry Potter"
+              className={
+                location.pathname === '/tv-show/Harry%20Potter' ? 'nav-link active' : 'nav-link'
+              }
+              // active={props.illuminaLink === 'Tv Show' ? true : false}
             >
               Tv Show
-            </Nav.Link>
-            <Nav.Link
-              href="#Movies"
-              active={props.illuminaLink === 'Movies' ? true : false}
+            </Link>
+            <Link
+              to="/movies"
+              className={
+                location.pathname === '/movies' ? 'nav-link active' : 'nav-link'
+              }
+              // active={props.illuminaLink === 'Movies' ? true : false}
             >
               Movies
-            </Nav.Link>
-            <Nav.Link
-              href="#Recently Added"
-              active={props.illuminaLink === 'Recently Added' ? true : false}
+            </Link>
+            <Link
+              to="/recently-added"
+              className={
+                location.pathname === '/recently-added' ? 'nav-link active' : 'nav-link'
+              }
+              // active={props.illuminaLink === 'Recently Added' ? true : false}
             >
               Recently Added
-            </Nav.Link>
-             <Nav.Link
-              href="#admin"
-              active={props.illuminaLink === 'My List' ? true : false}
+            </Link>
+             <Link
+              to="/my-list"
+              className={
+                location.pathname === '/my-list' ? 'nav-link active' : 'nav-link'
+              }
+              // active={props.illuminaLink === 'My List' ? true : false}
             >
               My List
-            </Nav.Link>
+            </Link>
           </Nav>
         </Navbar.Collapse>
         <a href="#"> <i className="bi bi-search bg-dark text-white"></i></a>
@@ -60,6 +80,7 @@ const NavBar = (props) => {
              width="30px"
              height="auto"
               alt="Profile Logo"
+               onClick={() => navigate(`/profile`)}
           /></a>
       </Container>
     </Navbar>

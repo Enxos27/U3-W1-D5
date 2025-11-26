@@ -3,10 +3,11 @@ import NavBar from './NavBar'
 import GeneralSection from './GeneralSection'
 import FilmSection from './FilmSection';
 
+
 function HomePage() {
   return (
     <>
-    <NavBar illuminaLink={'Home'}></NavBar>
+    <NavBar></NavBar>
     <GeneralSection></GeneralSection>
     <h3 className="text-white my-4 mx-2 ">Tranding Now</h3>
     <FilmSection saga={"Star wars"}></FilmSection>

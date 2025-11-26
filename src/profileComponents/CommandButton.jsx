@@ -1,4 +1,4 @@
-import { Container, Col, Button} from 'react-bootstrap'
+import { Container, Button} from 'react-bootstrap'
 
 
 const CommandButton = () => (
